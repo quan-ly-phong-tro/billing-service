@@ -5,9 +5,11 @@ spring:
   application:
     name: billing-service
   datasource:
-    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/billing_db
-    username: billing_app
-    password: ${BILLING_DB_PASSWORD:billing-dev-password}
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/postgres?currentSchema=billing
+    username: postgres
+    password: ${POSTGRES_PASSWORD:123!}
+  flyway:
+    default-schema: billing
   jpa:
     open-in-view: false
     hibernate:
