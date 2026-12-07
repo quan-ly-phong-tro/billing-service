@@ -3,6 +3,8 @@ package vn.troviet.billingservice.enums;
 import org.springframework.http.HttpStatus;
 
 public enum ErrorCode {
+    BILL_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy hóa đơn."),
+    BILL_ALREADY_EXISTS(HttpStatus.CONFLICT, "Hợp đồng đã có hóa đơn cho tháng này."),
     REFERENCE_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy dữ liệu tham chiếu."),
     UPSTREAM_UNAVAILABLE(HttpStatus.BAD_GATEWAY, "Không thể lấy dữ liệu từ service liên quan."),
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Dữ liệu yêu cầu không hợp lệ."),
